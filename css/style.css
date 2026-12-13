@@ -1,0 +1,483 @@
+/* Tekstur Kertas Ivory Halus */
+body {
+    background-color: #EFECE4;
+    color: #1F2920;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.paper-texture {
+    background-color: #F7F4EC;
+    background-image: radial-gradient(rgba(180, 151, 90, 0.08) 1px, transparent 0);
+    background-size: 20px 20px;
+}
+
+/* =========================================================================
+   1. SEGEL LILIN 3D EMBOSS & ANIMASI KARTU AMPLOP
+========================================================================= */
+@keyframes gentlePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+.wax-seal-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    animation: gentlePulse 2.8s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.45s ease,
+        filter 0.3s ease;
+    z-index: 30;
+}
+
+.wax-seal-btn:hover {
+    animation: none;
+    transform: scale(1.07) translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.wax-seal-btn:active {
+    animation: none;
+    transform: scale(0.93) translateY(2px);
+}
+
+.wax-seal-outer {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(145deg, #f3dc8c 0%, #c69f3e 45%, #8a681c 100%);
+    box-shadow:
+        0 10px 20px rgba(26, 43, 30, 0.25),
+        0 4px 6px rgba(0, 0, 0, 0.15),
+        inset 0 2px 3px rgba(255, 250, 220, 0.8),
+        inset 0 -2px 4px rgba(75, 53, 10, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wax-seal-rim {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 3px;
+    background: #1b2e20;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wax-seal-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #37543e 0%, #233828 65%, #162419 100%);
+    border: 1.5px solid #cfa949;
+    box-shadow:
+        inset 0 4px 8px rgba(0, 0, 0, 0.55),
+        inset 0 -2px 5px rgba(212, 175, 55, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.wax-seal-inner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 244, 195, 0.24) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: rotate(28deg);
+    animation: sealShimmer 4.5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@media (min-width: 640px) {
+    .wax-seal-btn {
+        width: 106px;
+        height: 106px;
+    }
+}
+
+@keyframes sealShimmer {
+
+    0%,
+    65% {
+        left: -60%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+
+.seal-wreath {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.seal-initials {
+    position: relative;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    padding-top: 2px;
+    background: linear-gradient(180deg, #fae79c 0%, #d4af37 55%, #9c7821 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.75));
+    z-index: 2;
+}
+
+@media (min-width: 640px) {
+    .seal-initials {
+        font-size: 1.65rem;
+    }
+}
+
+.envelope-opening .wax-seal-btn {
+    animation: none;
+    opacity: 0;
+    transform: scale(1.25);
+    pointer-events: none;
+}
+
+.curtain-opened #envelope-wrapper {
+    transform: translate3d(0, 45px, 0) scale(0.96);
+    opacity: 0;
+}
+
+.curtain-opened .cover-header,
+.curtain-opened .cover-footer {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* =========================================================================
+   2. POHON STATIS (TEPI HALUS MENYATU KERTAS)
+========================================================================= */
+.cover-tree {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 82%, transparent 100%);
+    filter: saturate(0.75) contrast(0.92);
+}
+
+/* =========================================================================
+   3. ANIMASI KUPU-KUPU TERBANG & MENGEPAKKAN SAYAP
+========================================================================= */
+@keyframes wingFlapLeft {
+
+    0%,
+    100% {
+        transform: scaleX(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scaleX(0.35) rotate(-12deg);
+    }
+}
+
+@keyframes wingFlapRight {
+
+    0%,
+    100% {
+        transform: scaleX(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scaleX(0.35) rotate(12deg);
+    }
+}
+
+.butterfly-wing-left {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: wingFlapLeft 0.28s ease-in-out infinite;
+}
+
+.butterfly-wing-right {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: wingFlapRight 0.28s ease-in-out infinite;
+}
+
+@keyframes butterflyFlyOut {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    60% {
+        transform: translate3d(var(--mid-x, 40px), var(--mid-y, -180px), 0) scale(1) rotate(var(--rot, 15deg));
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translate3d(var(--end-x, 120px), var(--end-y, -480px), 0) scale(0.85) rotate(var(--rot, 25deg));
+        opacity: 0;
+    }
+}
+
+.butterfly-particle {
+    position: fixed;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: butterflyFlyOut var(--fly-duration, 4.5s) cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
+}
+
+/* =========================================================================
+   4. ANIMASI DAUN BERGUGURAN DARI TAJUK POHON
+========================================================================= */
+@keyframes leafFall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translate3d(calc(var(--drift, 45px) * -0.5), 40vh, 0) rotate(160deg) rotateY(180deg);
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate3d(var(--drift, 45px), 88vh, 0) rotate(340deg) rotateY(360deg);
+        opacity: 0;
+    }
+}
+
+.leaf-particle {
+    position: fixed;
+    top: var(--start-y, 18%);
+    left: var(--start-x, 25%);
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: leafFall var(--duration, 11s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* =========================================================================
+   5. HIERARKI ANIMASI TEKS (ROYAL, NATURALIS & RAMAH MATA)
+========================================================================= */
+@keyframes coverTextFadeIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.cover-text-enter {
+    opacity: 0;
+    animation: coverTextFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-fade {
+    opacity: 0;
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-fade.is-visible {
+    opacity: 1;
+}
+
+.reveal-heading {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 140ms);
+}
+
+.reveal-heading.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal-royal-name {
+    opacity: 0;
+    letter-spacing: 0.055em;
+    transform: translate3d(0, 16px, 0);
+    transition:
+        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        letter-spacing 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 120ms);
+}
+
+.reveal-royal-name.is-visible {
+    opacity: 1;
+    letter-spacing: 0em;
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal-micro {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-micro.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cover-text-enter,
+    .reveal-fade,
+    .reveal-heading,
+    .reveal-royal-name,
+    .reveal-micro {
+        opacity: 1 !important;
+        transform: none !important;
+        letter-spacing: normal !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =========================================================================
+   6. PETA INTERAKTIF LEAFLET (FULL 100% & SUPPORT GESER 1 JARI)
+========================================================================= */
+#venue-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    touch-action: none;
+}
+
+#venue-map img {
+    max-width: none !important;
+}
+
+.custom-venue-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-pin-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% 50% 50% 0;
+    background: #2C3E2D;
+    border: 2.5px solid #B4975A;
+    transform: rotate(-45deg);
+    box-shadow: 0 6px 14px rgba(31, 41, 32, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.venue-pin-dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F7F4EC;
+}
+
+#venue-map .leaflet-popup-content-wrapper {
+    background: #FAF7F0;
+    color: #1F2920;
+    border: 1px solid rgba(180, 151, 90, 0.55);
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 8px 20px rgba(31, 41, 32, 0.15);
+}
+
+#venue-map .leaflet-popup-tip {
+    background: #FAF7F0;
+}
+
+#venue-map .leaflet-tile-pane {
+    filter: sepia(0.16) saturate(0.88) contrast(0.96);
+}
+
+/* =========================================================================
+   7. BINGKAI FOTO UTAMA (BOTANICAL GOLD ARCH FRAME)
+========================================================================= */
+.photo-arch-wrapper {
+    width: 288px;
+    aspect-ratio: 3 / 4.15;
+}
+
+.photo-arch-inner {
+    position: absolute;
+    top: 13.2%;
+    left: 16.8%;
+    right: 16.8%;
+    bottom: 8.8%;
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+    overflow: hidden;
+    background-color: #EFEBE0;
+    z-index: 10;
+}
+
+.photo-arch-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 20;
+    filter: drop-shadow(0 10px 22px rgba(31, 41, 32, 0.14));
+}

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Walimatul Khitan — Ananda M. Shaka Rizky Wijianto</title>
+    <meta name="description"
+        content="Tasyakuran Walimatul Khitan Ananda M. Shaka Rizky Wijianto — Selasa Kliwon, 29 Desember 2026" />
+
+    <!-- Open Graph (Pratinjau Tautan WhatsApp) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Walimatul Khitan — Ananda M. Shaka Rizky Wijianto" />
+    <meta property="og:description"
+        content="Selasa Kliwon, 29 Desember 2026 • Villa Cozy River Pool, Sleman, Yogyakarta" />
+    <meta property="og:image" content="assets/foto.webp" />
+
+    <!-- Google Fonts: Cormorant Garamond (Royal Serif) & Plus Jakarta Sans (Clean Readable Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F7F4EC',
+                        forest: '#2C3E2D',
+                        sage: '#6B7B61',
+                        gold: '#B4975A',
+                        charcoal: '#1F2920',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Leaflet Map (Peta Interaktif 1 Jari Tanpa API Key) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+
+    <!-- Pemanggilan CSS Kustom & Animasi -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="antialiased selection:bg-sage/20">
+
+    <!-- AUDIO LATAR (Gending Jawa) -->
+    <audio id="bg-music" loop preload="metadata">
+        <source src="assets/lagu-khitan.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- LAPISAN PARTIKEL ALAM (Daun dari Pohon & Kupu-kupu Amplop) -->
+    <div id="nature-particles" aria-hidden="true" class="fixed inset-0 z-[60] pointer-events-none overflow-hidden">
+    </div>
+
+    <!-- =====================================================================
+       1. SAMPUL AMPLOP ROYAL & 1 POHON STATIS (RESPONSIF HP & DESKTOP)
+  ====================================================================== -->
+    <div id="cover-overlay"
+        class="fixed inset-0 z-50 flex justify-center bg-charcoal/45 backdrop-blur-[2px] transition-opacity duration-1000">
+        <div
+            class="relative w-full max-w-md h-[100dvh] paper-texture border-x border-gold/30 overflow-y-auto overflow-x-hidden flex flex-col justify-between items-center px-5 sm:px-6 py-5 sm:py-8 text-center shadow-2xl">
+
+            <!-- 1 Pohon Statis -->
+            <img src="assets/pohon-beringin.webp" alt="" aria-hidden="true"
+                class="cover-tree pointer-events-none fixed sm:absolute -left-14 sm:-left-6 bottom-0 h-[88%] sm:h-[90%] w-auto max-w-none object-contain opacity-65 z-10" />
+
+            <!-- Logo Gunungan Atas -->
+            <div
+                class="cover-header relative z-20 flex flex-col items-center transition-all duration-700 -mt-1 sm:-mt-2 mb-1">
+                <img src="assets/logo-atas.webp" alt="Logo Gunungan Walimatul Khitan"
+                    class="logo-atas-blend w-52 sm:w-64 max-w-[78%] h-auto object-contain pointer-events-none" />
+                <p
+                    class="relative z-10 -mt-5 sm:-mt-6 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-forest font-semibold bg-ivory/90 px-3.5 py-1 rounded-full">
+                    Walimatul Khitan
+                </p>
+            </div>
+
+            <!-- KARTU UNDANGAN ROYAL BOTANICAL -->
+            <div id="envelope-wrapper"
+                class="relative z-20 w-full max-w-[335px] sm:max-w-[345px] my-auto transition-all duration-1000">
+                <div
+                    class="relative bg-[#FAF7F0]/95 border border-gold/40 rounded-[26px] sm:rounded-[28px] shadow-[0_20px_50px_rgba(31,41,32,0.12)] px-5 sm:px-6 pt-8 sm:pt-12 pb-6 sm:pb-8 overflow-hidden">
+
+                    <!-- Ornamen Botani Sudut Kiri Atas -->
+                    <svg class="pointer-events-none absolute -top-2 -left-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90"
+                        viewBox="0 0 140 150" fill="none">
+                        <path d="M5 10 Q 32 48, 22 115" stroke="#B4975A" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M18 32 Q 48 22, 68 8" stroke="#B4975A" stroke-width="1" stroke-linecap="round" />
+                        <ellipse cx="48" cy="14" rx="6" ry="3" transform="rotate(-25 48 14)" stroke="#B4975A"
+                            stroke-width="1" />
+                        <ellipse cx="58" cy="18" rx="6" ry="3" transform="rotate(-15 58 18)" stroke="#B4975A"
+                            stroke-width="1" />
+                        <ellipse cx="26" cy="72" rx="5.5" ry="2.8" transform="rotate(-40 26 72)" stroke="#B4975A"
+                            stroke-width="1" />
+                        <ellipse cx="14" cy="84" rx="5.5" ry="2.8" transform="rotate(35 14 84)" stroke="#B4975A"
+                            stroke-width="1" />
+                        <circle cx="16" cy="16" r="11" fill="#829278" fill-opacity="0.75" />
+                        <ellipse cx="32" cy="28" rx="11" ry="8.5" transform="rotate(-20 32 28)" fill="#6B7B61"
+                            fill-opacity="0.85" />
+                        <ellipse cx="14" cy="38" rx="10" ry="8" transform="rotate(15 14 38)" fill="#96A48C"
+                            fill-opacity="0.8" />
+                        <ellipse cx="46" cy="36" rx="9" ry="7" transform="rotate(-30 46 36)" fill="#A3B099"
+                            fill-opacity="0.75" />
+                        <ellipse cx="28" cy="48" rx="8.5" ry="6.5" transform="rotate(10 28 48)" fill="#7A8B70"
+                            fill-opacity="0.8" />
+                        <path d="M22 95 C14 105, 13 116, 17 124 C22 115, 24 105, 22 95 Z" fill="#829278"
+                            fill-opacity="0.75" />
+                        <path d="M25 104 C29 114, 31 124, 28 132 C24 123, 23 113, 25 104 Z" fill="#96A48C"
+                            fill-opacity="0.75" />
+                    </svg>
+
+                    <!-- Ornamen Botani Sudut Kanan Atas -->
+                    <svg class="pointer-events-none absolute -top-2 -right-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90"
+                        viewBox="0 0 140 150" fill="none">
+                        <path d="M135 5 Q 105 32, 82 62" stroke="#5A6B52" stroke-width="1.2" stroke-linecap="round" />
+                        <path d="M122 18 Q 116 62, 114 118" stroke="#6B7B61" stroke-width="1.1"
+                            stroke-linecap="round" />
+                        <path d="M118 16 C104 16, 94 21, 88 27 C98 27, 110 23, 118 16 Z" fill="#5D6E55" />
+                        <path d="M106 28 C94 31, 86 38, 82 46 C92 43, 101 37, 106 28 Z" fill="#6B7B61" />
+                        <path d="M114 25 C120 35, 122 45, 118 54 C113 45, 111 35, 114 25 Z" fill="#7D8D74" />
+                        <path
+                            d="M117 42 L101 36 M116 52 L100 46 M115 62 L99 56 M115 72 L100 66 M114 82 L101 76 M114 92 L102 87"
+                            stroke="#6B7B61" stroke-width="2" stroke-linecap="round" />
+                        <path d="M117 42 L131 35 M116 52 L130 45 M115 62 L129 55 M115 72 L128 65 M114 82 L126 76"
+                            stroke="#7D8D74" stroke-width="2" stroke-linecap="round" />
+                        <ellipse cx="86" cy="14" rx="9" ry="2.5" transform="rotate(-28 86 14)" fill="#B5BDB0"
+                            fill-opacity="0.65" />
+                        <ellipse cx="95" cy="96" rx="8" ry="2.2" transform="rotate(-48 95 96)" fill="#B5BDB0"
+                            fill-opacity="0.65" />
+                    </svg>
+
+                    <!-- Tombol Segel Lilin 3D Emas & Laurel Wreath SW -->
+                    <button id="open-invitation-btn" type="button" aria-label="Ketuk Segel Lilin untuk Membuka"
+                        class="wax-seal-btn mx-auto mb-5 sm:mb-6 group">
+                        <div class="wax-seal-outer">
+                            <div class="wax-seal-rim">
+                                <div class="wax-seal-inner">
+                                    <!-- Ranting Laurel Emas Simetris -->
+                                    <svg class="seal-wreath" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wreathGold" x1="15" y1="15" x2="85" y2="85"
+                                                gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#F7E49C" />
+                                                <stop offset="50%" stop-color="#D4AF37" />
+                                                <stop offset="100%" stop-color="#A68228" />
+                                            </linearGradient>
+                                        </defs>
+
+                                        <!-- Ornamen Bintang Kecil Atas & Simpul Bawah -->
+                                        <path
+                                            d="M50 13 L51.6 16.4 L55 18 L51.6 19.6 L50 23 L48.4 19.6 L45 18 L48.4 16.4 Z"
+                                            fill="url(#wreathGold)" />
+                                        <circle cx="50" cy="82" r="2.2" fill="url(#wreathGold)" />
+
+                                        <!-- Tangkai & Daun Kiri -->
+                                        <path d="M45 81 C23 75, 14 51, 31 23" stroke="url(#wreathGold)"
+                                            stroke-width="1.35" stroke-linecap="round" />
+                                        <ellipse cx="34" cy="77" rx="4.6" ry="2" transform="rotate(-28 34 77)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="24" cy="67" rx="4.8" ry="2" transform="rotate(-52 24 67)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="18" cy="54" rx="4.8" ry="2" transform="rotate(-78 18 54)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="19" cy="40" rx="4.6" ry="2" transform="rotate(-108 19 40)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="26" cy="28" rx="4.2" ry="1.8" transform="rotate(-132 26 28)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="36" cy="71" rx="4" ry="1.7" transform="rotate(-68 36 71)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="28" cy="60" rx="4" ry="1.7" transform="rotate(-92 28 60)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="25" cy="47" rx="4" ry="1.7" transform="rotate(-118 25 47)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="28" cy="35" rx="3.8" ry="1.6" transform="rotate(-142 28 35)"
+                                            fill="url(#wreathGold)" />
+
+                                        <!-- Tangkai & Daun Kanan (Simetris) -->
+                                        <path d="M55 81 C77 75, 86 51, 69 23" stroke="url(#wreathGold)"
+                                            stroke-width="1.35" stroke-linecap="round" />
+                                        <ellipse cx="66" cy="77" rx="4.6" ry="2" transform="rotate(28 66 77)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="76" cy="67" rx="4.8" ry="2" transform="rotate(52 76 67)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="82" cy="54" rx="4.8" ry="2" transform="rotate(78 82 54)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="81" cy="40" rx="4.6" ry="2" transform="rotate(108 81 40)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="74" cy="28" rx="4.2" ry="1.8" transform="rotate(132 74 28)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="64" cy="71" rx="4" ry="1.7" transform="rotate(68 64 71)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="72" cy="60" rx="4" ry="1.7" transform="rotate(92 72 60)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="75" cy="47" rx="4" ry="1.7" transform="rotate(118 75 47)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="72" cy="35" rx="3.8" ry="1.6" transform="rotate(142 72 35)"
+                                            fill="url(#wreathGold)" />
+                                    </svg>
+
+                                    <!-- Monogram Inisial SW -->
+                                    <span class="seal-initials">SW</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Isi Teks Undangan -->
+                    <div class="relative z-10 text-center">
+                        <p class="font-serif italic text-[17px] sm:text-[19px] text-sage mb-0.5 sm:mb-1">Serat Ulem
+                            Kahurmatan</p>
+                        <h1
+                            class="font-serif text-[25px] sm:text-[29px] font-semibold text-forest leading-tight mb-3 sm:mb-5">
+                            M. Shaka Rizky Wijianto
+                        </h1>
+
+                        <!-- Pembatas Garis & Ranting Daun Emas -->
+                        <div class="flex items-center justify-center gap-3 my-3 sm:my-4 px-4">
+                            <div class="h-[1px] flex-1 bg-gold/45"></div>
+                            <svg class="w-14 h-5 text-gold" viewBox="0 0 64 22" fill="none">
+                                <path d="M28 15 Q 18 12, 8 10" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" />
+                                <ellipse cx="14" cy="8" rx="4" ry="1.8" transform="rotate(-20 14 8)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                                <ellipse cx="21" cy="10" rx="4" ry="1.8" transform="rotate(-15 21 10)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                                <ellipse cx="16" cy="15" rx="3.8" ry="1.6" transform="rotate(20 16 15)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                                <path d="M36 15 Q 46 12, 56 10" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" />
+                                <ellipse cx="50" cy="8" rx="4" ry="1.8" transform="rotate(20 50 8)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                                <ellipse cx="43" cy="10" rx="4" ry="1.8" transform="rotate(15 43 10)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                                <ellipse cx="48" cy="15" rx="3.8" ry="1.6" transform="rotate(-20 48 15)"
+                                    stroke="currentColor" stroke-width="0.9" />
+                            </svg>
+                            <div class="h-[1px] flex-1 bg-gold/45"></div>
+                        </div>
+
+                        <!-- Nama Tamu Undangan -->
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-sage font-semibold mt-3 sm:mt-5 mb-1">
+                            Katur Dhumateng / Kepada Yth.
+                        </p>
+                        <p id="guest-name"
+                            class="font-serif text-[21px] sm:text-[23px] font-medium text-forest leading-snug min-h-[28px] sm:min-h-[32px] mb-4 sm:mb-6">
+                            Tamu Undangan
+                        </p>
+
+                        <!-- Tombol Kapsul Lebar -->
+                        <button type="button" onclick="document.getElementById('open-invitation-btn').click()"
+                            class="w-full py-2.5 sm:py-3 px-5 rounded-full bg-[#EFEBE0] hover:bg-forest hover:text-ivory border border-gold/55 text-forest text-sm font-medium tracking-wide transition duration-300">
+                            Ketuk Segel Lilin untuk Membuka
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tanggal Bawah Sampul -->
+            <p
+                class="cover-footer relative z-20 mt-2 text-xs text-forest font-semibold tracking-wider bg-ivory/85 px-4 py-1 rounded-full transition-all duration-700">
+                Selasa Kliwon, 29 Desember 2026
+            </p>
+
+        </div>
+    </div>
+    <!-- AKHIR SAMPUL (#cover-overlay) -->
+
+    <!-- =====================================================================
+       KONTAINER UTAMA UNDANGAN (MOBILE-FIRST MAX-W-MD)
+  ====================================================================== -->
+    <main class="mx-auto max-w-md min-h-screen paper-texture border-x border-gold/30 shadow-xl overflow-hidden pb-16">
+
+        <!-- 2. PEMBUKA KEHORMATAN, PROFIL ANAK & FILOSOFI SUPITAN -->
+        <section class="px-6 pt-6 pb-10 text-center relative">
+
+            <!-- Ornamen Gunungan & Ranting Emas Atas -->
+            <div data-reveal="fade" aria-hidden="true" class="flex items-center justify-center gap-1.5 px-2 mb-4">
+                <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold/60"></div>
+                <svg class="w-40 h-11 text-gold shrink-0" viewBox="12 2 156 43" fill="none">
+                    <!-- Ranting Kiri -->
+                    <path d="M66 27 Q 42 25, 14 25" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                    <ellipse cx="52" cy="22" rx="4.2" ry="1.7" transform="rotate(-18 52 22)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="38" cy="21" rx="4.2" ry="1.7" transform="rotate(-12 38 21)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="24" cy="21.5" rx="3.8" ry="1.5" transform="rotate(-8 24 21.5)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="46" cy="30.5" rx="3.8" ry="1.5" transform="rotate(20 46 30.5)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="32" cy="30" rx="3.8" ry="1.5" transform="rotate(16 32 30)" stroke="currentColor"
+                        stroke-width="0.9" />
+
+                    <!-- Siluet Gunungan Minimalis -->
+                    <path d="M90 4 C80 17, 73 28, 73 40 L107 40 C107 28, 100 17, 90 4 Z" stroke="currentColor"
+                        stroke-width="1.2" stroke-linejoin="round" />
+                    <path d="M90 12 L90 40" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                    <path d="M90 33 Q 85 30, 82 27 M90 33 Q 95 30, 98 27" stroke="currentColor" stroke-width="0.95"
+                        stroke-linecap="round" />
+                    <path d="M90 25 Q 86 22, 84 19 M90 25 Q 94 22, 96 19" stroke="currentColor" stroke-width="0.95"
+                        stroke-linecap="round" />
+                    <circle cx="90" cy="10" r="1.1" fill="currentColor" />
+                    <path d="M81 40 H99 M84 43 H96" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+
+                    <!-- Ranting Kanan -->
+                    <path d="M114 27 Q 138 25, 166 25" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                    <ellipse cx="128" cy="22" rx="4.2" ry="1.7" transform="rotate(18 128 22)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="142" cy="21" rx="4.2" ry="1.7" transform="rotate(12 142 21)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="156" cy="21.5" rx="3.8" ry="1.5" transform="rotate(8 156 21.5)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="134" cy="30.5" rx="3.8" ry="1.5" transform="rotate(-20 134 30.5)" stroke="currentColor"
+                        stroke-width="0.9" />
+                    <ellipse cx="148" cy="30" rx="3.8" ry="1.5" transform="rotate(-16 148 30)" stroke="currentColor"
+                        stroke-width="0.9" />
+                </svg>
+                <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold/60"></div>
+            </div>
+
+            <p class="font-serif italic text-xl text-gold mb-2">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="text-[15px] leading-relaxed text-charcoal mb-8">
+                Dengan memohon rahmat dan ridho Allah SWT, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk
+                menghadiri tasyakuran khitan putra kami:
+            </p>
+
+            <!-- Bingkai Foto Utama Anak (Botanical Gold Arch Frame) -->
+            <div data-reveal="fade" class="photo-arch-wrapper relative mx-auto mb-6 select-none">
+                <!-- Lapisan 1 (Bawah): Foto Anak -->
+                <div class="photo-arch-inner">
+                    <img src="assets/foto.webp" alt="Foto Ananda M. Shaka Rizky Wijianto"
+                        class="w-full h-full object-cover object-[50%_14%]" />
+                </div>
+
+                <!-- Lapisan 2 (Atas): Bingkai Emas & Daun Botani -->
+                <img src="assets/bingkai-foto.webp" alt="" aria-hidden="true"
+                    class="photo-arch-frame pointer-events-none" />
+            </div>
+
+            <h2 class="font-serif text-3xl font-bold text-forest mb-1">
+                M. Shaka Rizky Wijianto
+            </h2>
+            <p class="text-sm font-semibold text-sage uppercase tracking-widest mb-4">
+                (Ananda Shaka)
+            </p>
+            <p class="text-[15px] text-charcoal leading-relaxed">
+                Putra tercinta dari <strong class="text-forest font-semibold">Bpk. Siyamto &amp; Ibu Ana</strong>.<br />
+                Semoga tumbuh menjadi anak yang sholeh, berbakti kepada orang tua,<br />
+                serta berguna bagi agama, nusa, dan bangsa.
+            </p>
+
+            <!-- Kotak Filosofi Supitan Jawa -->
+            <div class="mt-8 p-5 rounded-2xl bg-forest/5 border border-gold/40 text-left">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <h3 class="font-serif text-lg font-bold text-forest">Makna Upacara Supitan</h3>
+                </div>
+                <p class="text-[15px] leading-relaxed text-charcoal">
+                    Dalam tradisi luhur budaya Jawa, <em>supitan</em> atau <em>tetakan</em> merupakan penanda
+                    penyucian diri sekaligus langkah awal seorang anak laki-laki memasuki gerbang kedewasaan, tanggung
+                    jawab moral, dan bakti kepada orang tua serta sesama.
+                </p>
+            </div>
+        </section>
+
+        <!-- Pembatas Halus: Sepasang Ranting Emas -->
+        <div data-reveal="fade" aria-hidden="true" class="flex items-center justify-center gap-3 px-10 my-2">
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold/50"></div>
+            <svg class="w-28 h-7 text-gold shrink-0" viewBox="0 0 120 28" fill="none">
+                <path d="M60 11 L62.5 14 L60 17 L57.5 14 Z" fill="currentColor" fill-opacity="0.85" />
+                <path d="M52 14 Q 34 12, 10 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="42" cy="10" rx="4.2" ry="1.7" transform="rotate(-18 42 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="28" cy="10" rx="4.2" ry="1.7" transform="rotate(-12 28 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="35" cy="18" rx="4" ry="1.6" transform="rotate(18 35 18)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="20" cy="17.5" rx="3.8" ry="1.5" transform="rotate(14 20 17.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <path d="M68 14 Q 86 12, 110 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="78" cy="10" rx="4.2" ry="1.7" transform="rotate(18 78 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="92" cy="10" rx="4.2" ry="1.7" transform="rotate(12 92 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="85" cy="18" rx="4" ry="1.6" transform="rotate(-18 85 18)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="100" cy="17.5" rx="3.8" ry="1.5" transform="rotate(-14 100 17.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+            </svg>
+            <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold/50"></div>
+        </div>
+
+        <!-- 3. RANGKAIAN WAKTU, HITUNG MUNDUR & SIMPAN KALENDER -->
+        <section class="px-6 py-10 text-center">
+            <p class="text-xs uppercase tracking-[0.25em] text-sage font-semibold mb-1">Wekdal &amp; Titimangsa</p>
+            <h2 class="font-serif text-3xl font-bold text-forest mb-6">Rangkaian Acara</h2>
+
+            <!-- Kotak Hitung Mundur Real-Time -->
+            <div class="grid grid-cols-4 gap-2.5 mb-8" id="countdown-box">
+                <div class="bg-white/80 border border-gold/60 rounded-xl py-3 px-1">
+                    <span id="cd-days" class="block font-serif text-2xl font-bold text-forest">00</span>
+                    <span class="text-xs text-sage font-medium">Hari</span>
+                </div>
+                <div class="bg-white/80 border border-gold/60 rounded-xl py-3 px-1">
+                    <span id="cd-hours" class="block font-serif text-2xl font-bold text-forest">00</span>
+                    <span class="text-xs text-sage font-medium">Jam</span>
+                </div>
+                <div class="bg-white/80 border border-gold/60 rounded-xl py-3 px-1">
+                    <span id="cd-minutes" class="block font-serif text-2xl font-bold text-forest">00</span>
+                    <span class="text-xs text-sage font-medium">Menit</span>
+                </div>
+                <div class="bg-white/80 border border-gold/60 rounded-xl py-3 px-1">
+                    <span id="cd-seconds" class="block font-serif text-2xl font-bold text-gold">00</span>
+                    <span class="text-xs text-sage font-medium">Detik</span>
+                </div>
+            </div>
+
+            <!-- Kartu Jadwal Utama (Forest Green Card) -->
+            <div class="bg-forest text-ivory rounded-2xl p-6 shadow-md text-left mb-5">
+                <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-1">Hari &amp; Tanggal</p>
+                <p class="font-serif text-2xl font-bold mb-1">Selasa Kliwon, 29 Desember 2026</p>
+                <p class="text-sm text-ivory/85 mb-5">Pukul 11.00 – 14.00 WIB</p>
+
+                <!-- Vertical Timeline -->
+                <div class="border-l-2 border-gold/60 pl-4 space-y-4">
+                    <div>
+                        <p class="text-xs text-gold font-semibold">11.00 – 11.30 WIB</p>
+                        <p class="text-base font-semibold">Pembukaan &amp; Doa Tasyakuran</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gold font-semibold">11.30 – 14.00 WIB</p>
+                        <p class="text-base font-semibold">Jamuan Kehormatan &amp; Ramah Tamah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Simpan ke Google Calendar -->
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatul+Khitan+M.+Shaka+Rizky+Wijianto&dates=20261229T040000Z/20261229T070000Z&details=Tasyakuran+Khitan+Ananda+M.+Shaka+Rizky+Wijianto+(Putra+Bpk.+Siyamto+%26+Ibu+Ana)&location=Villa+Cozy+River+Pool,+Gang+Menur+No.+31,+Krikilan,+Sariharjo,+Ngaglik,+Sleman"
+                target="_blank" rel="noopener noreferrer"
+                class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-forest text-forest font-semibold text-[15px] hover:bg-forest hover:text-ivory transition">
+                Simpan Jadwal ke Kalender
+            </a>
+        </section>
+
+        <!-- 4. PANDUAN LOKASI & NAVIGASI -->
+        <section class="px-6 py-8">
+            <div class="bg-white/90 border border-gold/50 rounded-2xl p-6 shadow-sm">
+                <p class="text-xs uppercase tracking-[0.25em] text-sage font-semibold text-center mb-1">Papan Panggonan
+                </p>
+                <h2 class="font-serif text-3xl font-bold text-forest text-center mb-4">Lokasi Acara</h2>
+
+                <div class="text-center mb-5">
+                    <p class="text-lg font-bold text-forest mb-1">Villa Cozy River Pool</p>
+                    <p id="venue-address" class="text-[16px] leading-relaxed text-charcoal">
+                        Gang Menur No. 31, RT.05/RW.22, Krikilan, Sariharjo, Kec. Ngaglik, Kabupaten Sleman, D.I.
+                        Yogyakarta
+                    </p>
+                </div>
+
+                <!-- Peta Interaktif 1 Jari -->
+                <div class="relative w-full h-56 rounded-xl overflow-hidden border border-gold/40 mb-5 bg-ivory">
+                    <div id="venue-map" class="w-full h-full"></div>
+
+                    <div class="pointer-events-none absolute bottom-2 left-2.5 z-20">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full bg-forest/85 text-ivory text-[11px] font-medium shadow">
+                            Geser 1 jari • Ketuk pin
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tiga Tombol Aksi Berlabel Eksplisit -->
+                <div class="space-y-2.5">
+                    <a id="maps-direct-link" href="https://maps.app.goo.gl/Zdcgxoa6a27xyfh89" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full min-h-[48px] flex items-center justify-center px-4 py-3 rounded-xl bg-forest text-ivory font-semibold text-[15px] shadow hover:bg-sage transition">
+                        Buka Petunjuk Arah (Google Maps)
+                    </a>
+
+                    <button type="button" onclick="copyAddress()" id="btn-copy-address"
+                        class="w-full min-h-[48px] flex items-center justify-center px-4 py-3 rounded-xl bg-ivory border border-forest text-forest font-semibold text-[15px] hover:bg-forest/5 transition">
+                        Salin Alamat Lengkap
+                    </button>
+
+                    <button type="button" onclick="shareLocationToFamily()"
+                        class="w-full min-h-[48px] flex items-center justify-center px-4 py-3 rounded-xl bg-sage text-ivory font-semibold text-[15px] hover:bg-forest transition">
+                        Kirim Lokasi ke Keluarga (WhatsApp)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pembatas Halus: Sepasang Ranting Emas -->
+        <div data-reveal="fade" aria-hidden="true" class="flex items-center justify-center gap-3 px-10 my-2">
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold/50"></div>
+            <svg class="w-28 h-7 text-gold shrink-0" viewBox="0 0 120 28" fill="none">
+                <path d="M60 11 L62.5 14 L60 17 L57.5 14 Z" fill="currentColor" fill-opacity="0.85" />
+                <path d="M52 14 Q 34 12, 10 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="42" cy="10" rx="4.2" ry="1.7" transform="rotate(-18 42 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="28" cy="10" rx="4.2" ry="1.7" transform="rotate(-12 28 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="35" cy="18" rx="4" ry="1.6" transform="rotate(18 35 18)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="20" cy="17.5" rx="3.8" ry="1.5" transform="rotate(14 20 17.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <path d="M68 14 Q 86 12, 110 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="78" cy="10" rx="4.2" ry="1.7" transform="rotate(18 78 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="92" cy="10" rx="4.2" ry="1.7" transform="rotate(12 92 10)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="85" cy="18" rx="4" ry="1.6" transform="rotate(-18 85 18)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="100" cy="17.5" rx="3.8" ry="1.5" transform="rotate(-14 100 17.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+            </svg>
+            <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold/50"></div>
+        </div>
+
+        <!-- 5. PENUTUP KEHORMATAN & NAMA ORANG TUA -->
+        <footer class="px-6 pt-6 text-center">
+            <p class="text-[15px] leading-relaxed text-charcoal mb-5">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+                memberikan doa restu kepada putra kami agar menjadi anak yang sholeh, berbakti kepada orang tua, serta
+                berguna bagi agama, nusa, dan bangsa.
+            </p>
+
+            <p class="font-serif italic text-xl text-forest mb-2">
+                Wassalamu’alaikum Warahmatullahi Wabarakatuh
+            </p>
+            <p class="text-sm text-sage mb-4">
+                Atas kehadiran dan doa restunya, kami ucapkan terima kasih.<br />
+                Hormat kami yang berbahagia,<br />
+                <strong class="text-forest text-[16px] block mt-1">Bpk. Siyamto &amp; Ibu Ana</strong>
+                <span class="text-xs text-sage">Beserta Keluarga Besar</span>
+            </p>
+        </footer>
+
+        <!-- Pembatas Penutup: Gunungan & Ranting Emas -->
+        <div data-reveal="fade" aria-hidden="true" class="flex items-center justify-center gap-1.5 px-6 mt-8">
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold/60"></div>
+            <svg class="w-40 h-11 text-gold shrink-0" viewBox="12 2 156 43" fill="none">
+                <path d="M66 27 Q 42 25, 14 25" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="52" cy="22" rx="4.2" ry="1.7" transform="rotate(-18 52 22)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="38" cy="21" rx="4.2" ry="1.7" transform="rotate(-12 38 21)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="24" cy="21.5" rx="3.8" ry="1.5" transform="rotate(-8 24 21.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="46" cy="30.5" rx="3.8" ry="1.5" transform="rotate(20 46 30.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="32" cy="30" rx="3.8" ry="1.5" transform="rotate(16 32 30)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <path d="M90 4 C80 17, 73 28, 73 40 L107 40 C107 28, 100 17, 90 4 Z" stroke="currentColor"
+                    stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M90 12 L90 40" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <path d="M90 33 Q 85 30, 82 27 M90 33 Q 95 30, 98 27" stroke="currentColor" stroke-width="0.95"
+                    stroke-linecap="round" />
+                <path d="M90 25 Q 86 22, 84 19 M90 25 Q 94 22, 96 19" stroke="currentColor" stroke-width="0.95"
+                    stroke-linecap="round" />
+                <circle cx="90" cy="10" r="1.1" fill="currentColor" />
+                <path d="M81 40 H99 M84 43 H96" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+                <path d="M114 27 Q 138 25, 166 25" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                <ellipse cx="128" cy="22" rx="4.2" ry="1.7" transform="rotate(18 128 22)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="142" cy="21" rx="4.2" ry="1.7" transform="rotate(12 142 21)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="156" cy="21.5" rx="3.8" ry="1.5" transform="rotate(8 156 21.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="134" cy="30.5" rx="3.8" ry="1.5" transform="rotate(-20 134 30.5)" stroke="currentColor"
+                    stroke-width="0.9" />
+                <ellipse cx="148" cy="30" rx="3.8" ry="1.5" transform="rotate(-16 148 30)" stroke="currentColor"
+                    stroke-width="0.9" />
+            </svg>
+            <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold/60"></div>
+        </div>
+
+    </main>
+
+    <!-- KONTROL AUDIO MELAYANG (FLOATING AUDIO BUTTON) -->
+    <button id="audio-toggle-btn" type="button" aria-label="Kontrol Musik Latar"
+        class="hidden fixed bottom-5 right-5 z-40 min-h-[44px] px-4 py-2 rounded-full bg-forest text-ivory border border-gold shadow-lg flex items-center gap-2 text-xs font-semibold">
+        <span id="audio-status-dot" class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+        <span id="audio-status-text">Musik: On</span>
+    </button>
+
+    <!-- Pemanggilan Vanilla JS Eksternal -->
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
