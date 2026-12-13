@@ -481,3 +481,14 @@ body {
     z-index: 20;
     filter: drop-shadow(0 10px 22px rgba(31, 41, 32, 0.14));
 }
+
+/* =========================================================================
+   8. ORNAMEN SUDUT TIPIS HALAMAN UTAMA
+========================================================================= */
+.royal-corner-ornament {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    opacity: 0.72;
+    pointer-events: none;
+}
