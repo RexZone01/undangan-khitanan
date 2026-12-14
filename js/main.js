@@ -41,19 +41,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (guestEl) guestEl.textContent = guestParam.trim();
     }
 
-    // 2. SEKUENS BUKA AMPLOP -> KUPU-KUPU TERBANG -> SAMPUL MEMUDAR -> TEKS UTAMA MUNCUL
+    // 2. SEKUENS BUKA AMPLOP 3D -> KUPU-KUPU -> SURAT NAIK -> HALAMAN UTAMA
     const coverOverlay = document.getElementById('cover-overlay');
     const openBtn = document.getElementById('open-invitation-btn');
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle-btn');
     const audioText = document.getElementById('audio-status-text');
     const audioDot = document.getElementById('audio-status-dot');
+    const mainStage = document.querySelector('main');
     let isPlaying = false;
+    let isOpening = false;
     let observerStarted = false;
+
+    if (mainStage && coverOverlay && getComputedStyle(coverOverlay).display !== 'none') {
+        mainStage.classList.add('main-stage-ready');
+    }
 
     const triggerContentReveal = () => {
         if (observerStarted) return;
         observerStarted = true;
+        if (mainStage) {
+            mainStage.classList.remove('main-stage-ready');
+            mainStage.classList.add('main-stage-enter');
+        }
         startMainTextObserver();
     };
 
@@ -65,13 +75,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (openBtn) {
         openBtn.addEventListener('click', () => {
+            if (isOpening) return;
+            isOpening = true;
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
-            // Tahap 1 (0ms): Lepas segel lilin & terbangkan kupu-kupu
+            // Tahap 1 (0ms): Pecahkan segel lilin dengan kilau emas & terbangkan kupu-kupu
             coverOverlay.classList.add('envelope-opening');
             spawnButterflies();
 
-            // Putar musik latar
+            // Putar musik latar Gending Jawa
             bgMusic.play().then(() => {
                 isPlaying = true;
                 audioBtn.classList.remove('hidden');
@@ -81,24 +93,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 audioDot.classList.remove('animate-pulse');
             });
 
-            // Tahap 2 (500ms): Kartu amplop mulai menghilang
+            // Tahap 2 (260ms): Lipatan segitiga atas amplop membuka 3D ke atas
+            setTimeout(() => {
+                coverOverlay.classList.add('envelope-flap-open');
+            }, 260);
+
+            // Tahap 2b (540ms): Tutup amplop melewati sudut 90 derajat -> pindahkan layer ke belakang surat
+            setTimeout(() => {
+                coverOverlay.classList.add('envelope-flap-behind');
+            }, 540);
+
+            // Tahap 3 (600ms): Lembar surat meluncur keluar dari kantong amplop
+            setTimeout(() => {
+                coverOverlay.classList.add('envelope-letter-rise');
+            }, 600);
+
+            // Tahap 4 (1320ms): Seluruh sampul meluruh halus ke atas
             setTimeout(() => {
                 coverOverlay.classList.add('curtain-opened');
-            }, 500);
+            }, 1320);
 
-            // Tahap 3 (1100ms): Pudarkan overlay, buka kunci scroll dari titik 0 & mulai animasi teks isi
+            // Tahap 5 (1750ms): Pudarkan overlay, buka kunci scroll dari titik 0 & tampilkan halaman utama
             setTimeout(() => {
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                 coverOverlay.classList.add('opacity-0', 'pointer-events-none');
                 document.documentElement.classList.remove('overflow-hidden');
                 document.body.classList.remove('overflow-hidden');
                 triggerContentReveal();
-            }, 1100);
+            }, 1750);
 
-            // Tahap 4 (1900ms): Sembunyikan overlay sepenuhnya
+            // Tahap 6 (2550ms): Sembunyikan overlay sepenuhnya dari DOM
             setTimeout(() => {
                 coverOverlay.style.display = 'none';
-            }, 1900);
+            }, 2550);
         });
     }
 

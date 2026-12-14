@@ -12,22 +12,125 @@ body {
 }
 
 /* =========================================================================
-   1. SEGEL LILIN 3D EMBOSS & ANIMASI KARTU AMPLOP
-========================================================================= */
+1. AMPLOP 3D BERLAPIS,
+SEGEL LILIN EMBOSS & TRANSISI BUKA PROFESIONAL=========================================================================*/
+
 @keyframes gentlePulse {
 
     0%,
     100% {
-        transform: scale(1);
+        transform: translate(-50%, -50%) scale(1);
     }
 
     50% {
-        transform: scale(1.04);
+        transform: translate(-50%, -50%) scale(1.045);
     }
 }
 
-.wax-seal-btn {
+@keyframes sealGoldenBurst {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.35);
+    }
+}
+
+.envelope-stage {
+    perspective: 1200px;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lapisan 1: Bagian Dalam Belakang Amplop */
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #E8DFCE 0%, #F4EFE4 45%, #FAF7F0 100%);
+    border: 1px solid rgba(180, 151, 90, 0.45);
+    box-shadow: inset 0 10px 24px rgba(31, 41, 32, 0.08);
+    z-index: 1;
+}
+
+/* Lapisan 2: Kartu Surat Undangan di Dalam Kantong */
+.envelope-letter {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    height: 225px;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(31, 41, 32, 0.12);
+    transform: translate3d(0, 14px, 0) scale(0.97);
+    opacity: 0;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease;
+    will-change: transform, opacity;
+}
+
+/* Lapisan 3: Kantong Depan Amplop */
+.envelope-front {
     position: relative;
+    z-index: 4;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lapisan 4: Tutup Segitiga Atas 3D (Flap) */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 124px;
+    z-index: 5;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 6px 10px rgba(31, 41, 32, 0.10));
+    transition: transform 0.88s cubic-bezier(0.34, 1.18, 0.42, 1),
+        filter 0.6s ease;
+    will-change: transform;
+}
+
+.flap-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flap-inner {
+    transform: rotateX(180deg);
+}
+
+/* Gelombang Cahaya Emas Saat Segel Dibuka */
+.seal-burst-ring {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid #D4AF37;
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.65), inset 0 0 16px rgba(247, 228, 156, 0.55);
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.envelope-opening .seal-burst-ring {
+    animation: sealGoldenBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Posisi Segel Lilin Tepat di Ujung Lipatan Amplop */
+.wax-seal-btn {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -42,21 +145,21 @@ body {
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     animation: gentlePulse 2.8s ease-in-out infinite;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.45s ease,
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.4s ease,
         filter 0.3s ease;
     z-index: 30;
 }
 
 .wax-seal-btn:hover {
     animation: none;
-    transform: scale(1.07) translateY(-2px);
+    transform: translate(-50%, -50%) scale(1.07);
     filter: brightness(1.05);
 }
 
 .wax-seal-btn:active {
     animation: none;
-    transform: scale(0.93) translateY(2px);
+    transform: translate(-50%, -50%) scale(0.92);
 }
 
 .wax-seal-outer {
@@ -120,9 +223,16 @@ body {
 }
 
 @media (min-width: 640px) {
-    .wax-seal-btn {
-        width: 106px;
-        height: 106px;
+
+    .wax-seal-btn,
+    .seal-burst-ring {
+        top: 76px;
+        width: 104px;
+        height: 104px;
+    }
+
+    .envelope-flap {
+        height: 130px;
     }
 }
 
@@ -168,22 +278,69 @@ body {
     }
 }
 
+/* --- TAHAP ANIMASI PEMBUKAAN AMPLOP --- */
+/* Tahap 1: Segel Lilin Terlepas */
 .envelope-opening .wax-seal-btn {
     animation: none;
     opacity: 0;
-    transform: scale(1.25);
+    transform: translate(-50%, -68%) scale(1.24);
     pointer-events: none;
 }
 
+/* Tahap 2: Tutup Segitiga Amplop Membuka 3D ke Atas */
+.envelope-flap-open .envelope-flap {
+    transform: rotateX(180deg);
+    filter: drop-shadow(0 -2px 6px rgba(31, 41, 32, 0.06));
+}
+
+/* Saat Tutup Melewati 90 Derajat, Turunkan z-index ke Belakang Surat */
+.envelope-flap-behind .envelope-flap {
+    z-index: 2;
+}
+
+.envelope-flap-behind .envelope-letter {
+    z-index: 3;
+}
+
+/* Tahap 3: Lembar Surat Meluncur Keluar & Kantong Turun Halus */
+.envelope-letter-rise .envelope-letter {
+    opacity: 1;
+    transform: translate3d(0, -96px, 0) scale(1.03);
+}
+
+.envelope-letter-rise .envelope-front,
+.envelope-letter-rise .envelope-back {
+    transform: translate3d(0, 26px, 0);
+}
+
+.envelope-letter-rise .cover-header {
+    opacity: 0.2;
+    transform: translate3d(0, -14px, 0);
+}
+
+/* Tahap 4: Seluruh Sampul Meluruh ke Atas Masuk ke Undangan Utama */
 .curtain-opened #envelope-wrapper {
-    transform: translate3d(0, 45px, 0) scale(0.96);
+    transform: translate3d(0, -70px, 0) scale(1.04);
     opacity: 0;
 }
 
 .curtain-opened .cover-header,
 .curtain-opened .cover-footer {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translate3d(0, -18px, 0);
+}
+
+/* Efek Masuk Halaman Utama (Depth-of-Field Settle) */
+main.main-stage-ready {
+    opacity: 0;
+    transform: scale(0.975);
+}
+
+main.main-stage-enter {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================================================================

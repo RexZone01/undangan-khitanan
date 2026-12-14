@@ -86,14 +86,53 @@
                 </p>
             </div>
 
-            <!-- KARTU UNDANGAN ROYAL BOTANICAL -->
+            <!-- KARTU UNDANGAN ROYAL BOTANICAL (3D ENVELOPE STAGE) -->
             <div id="envelope-wrapper"
-                class="relative z-20 w-full max-w-[335px] sm:max-w-[345px] my-auto transition-all duration-1000">
+                class="envelope-stage relative z-20 w-full max-w-[335px] sm:max-w-[345px] my-auto">
+
+                <!-- LAPISAN 1: DINDING BELAKANG AMPLOP -->
+                <div class="envelope-back rounded-[26px] sm:rounded-[28px]" aria-hidden="true"></div>
+
+                <!-- LAPISAN 2: LEMBAR SURAT UNDANGAN DI DALAM KANTONG -->
+                <div id="envelope-letter" class="envelope-letter rounded-[20px] px-5 py-5 text-center"
+                    aria-hidden="true">
+                    <div
+                        class="h-full w-full border border-gold/45 rounded-[14px] px-4 py-4 flex flex-col items-center justify-start bg-[#FFFDF8]">
+                        <!-- Mini Gunungan Emas -->
+                        <svg class="w-8 h-9 text-gold mb-1.5" viewBox="70 2 40 43" fill="none">
+                            <path d="M90 4 C80 17, 73 28, 73 40 L107 40 C107 28, 100 17, 90 4 Z" stroke="currentColor"
+                                stroke-width="1.3" stroke-linejoin="round" />
+                            <path d="M90 12 L90 40" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+                            <path d="M90 32 Q 85 29, 82 26 M90 32 Q 95 29, 98 26" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" />
+                            <path d="M90 24 Q 86 21, 84 18 M90 24 Q 94 21, 96 18" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" />
+                        </svg>
+                        <p class="text-[9px] uppercase tracking-[0.26em] text-sage font-semibold">
+                            Tasyakuran Walimatul Khitan
+                        </p>
+                        <p class="font-serif text-lg font-bold text-forest leading-tight mt-0.5">
+                            M. Shaka Rizky Wijianto
+                        </p>
+                        <div class="w-12 h-[1px] bg-gold/50 my-2"></div>
+                        <p class="text-[11px] text-charcoal/80 leading-relaxed">
+                            Selasa Kliwon, 29 Desember 2026
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LAPISAN 3: KANTONG DEPAN & ISI KARTU SAMPUL -->
                 <div
-                    class="relative bg-[#FAF7F0]/95 border border-gold/40 rounded-[26px] sm:rounded-[28px] shadow-[0_20px_50px_rgba(31,41,32,0.12)] px-5 sm:px-6 pt-8 sm:pt-12 pb-6 sm:pb-8 overflow-hidden">
+                    class="envelope-front relative bg-[#FAF7F0] border border-gold/40 rounded-[26px] sm:rounded-[28px] shadow-[0_20px_50px_rgba(31,41,32,0.12)] px-5 sm:px-6 pt-28 sm:pt-32 pb-6 sm:pb-8 overflow-hidden">
+
+                    <!-- Garis Lipatan V Kantong Depan -->
+                    <svg class="pointer-events-none absolute top-0 left-0 w-full h-[126px] z-[5]" viewBox="0 0 345 126"
+                        preserveAspectRatio="none" fill="none" aria-hidden="true">
+                        <path d="M0 24 L172.5 118 L345 24" stroke="#B4975A" stroke-opacity="0.32" stroke-width="1.1" />
+                    </svg>
 
                     <!-- Ornamen Botani Sudut Kiri Atas -->
-                    <svg class="pointer-events-none absolute -top-2 -left-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90"
+                    <svg class="pointer-events-none absolute -top-2 -left-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90 z-[6]"
                         viewBox="0 0 140 150" fill="none">
                         <path d="M5 10 Q 32 48, 22 115" stroke="#B4975A" stroke-width="1.1" stroke-linecap="round" />
                         <path d="M18 32 Q 48 22, 68 8" stroke="#B4975A" stroke-width="1" stroke-linecap="round" />
@@ -121,7 +160,7 @@
                     </svg>
 
                     <!-- Ornamen Botani Sudut Kanan Atas -->
-                    <svg class="pointer-events-none absolute -top-2 -right-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90"
+                    <svg class="pointer-events-none absolute -top-2 -right-2 w-28 sm:w-32 h-32 sm:h-36 opacity-90 z-[6]"
                         viewBox="0 0 140 150" fill="none">
                         <path d="M135 5 Q 105 32, 82 62" stroke="#5A6B52" stroke-width="1.2" stroke-linecap="round" />
                         <path d="M122 18 Q 116 62, 114 118" stroke="#6B7B61" stroke-width="1.1"
@@ -139,81 +178,6 @@
                         <ellipse cx="95" cy="96" rx="8" ry="2.2" transform="rotate(-48 95 96)" fill="#B5BDB0"
                             fill-opacity="0.65" />
                     </svg>
-
-                    <!-- Tombol Segel Lilin 3D Emas & Laurel Wreath SW -->
-                    <button id="open-invitation-btn" type="button" aria-label="Ketuk Segel Lilin untuk Membuka"
-                        class="wax-seal-btn mx-auto mb-5 sm:mb-6 group">
-                        <div class="wax-seal-outer">
-                            <div class="wax-seal-rim">
-                                <div class="wax-seal-inner">
-                                    <!-- Ranting Laurel Emas Simetris -->
-                                    <svg class="seal-wreath" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                                        <defs>
-                                            <linearGradient id="wreathGold" x1="15" y1="15" x2="85" y2="85"
-                                                gradientUnits="userSpaceOnUse">
-                                                <stop offset="0%" stop-color="#F7E49C" />
-                                                <stop offset="50%" stop-color="#D4AF37" />
-                                                <stop offset="100%" stop-color="#A68228" />
-                                            </linearGradient>
-                                        </defs>
-
-                                        <!-- Ornamen Bintang Kecil Atas & Simpul Bawah -->
-                                        <path
-                                            d="M50 13 L51.6 16.4 L55 18 L51.6 19.6 L50 23 L48.4 19.6 L45 18 L48.4 16.4 Z"
-                                            fill="url(#wreathGold)" />
-                                        <circle cx="50" cy="82" r="2.2" fill="url(#wreathGold)" />
-
-                                        <!-- Tangkai & Daun Kiri -->
-                                        <path d="M45 81 C23 75, 14 51, 31 23" stroke="url(#wreathGold)"
-                                            stroke-width="1.35" stroke-linecap="round" />
-                                        <ellipse cx="34" cy="77" rx="4.6" ry="2" transform="rotate(-28 34 77)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="24" cy="67" rx="4.8" ry="2" transform="rotate(-52 24 67)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="18" cy="54" rx="4.8" ry="2" transform="rotate(-78 18 54)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="19" cy="40" rx="4.6" ry="2" transform="rotate(-108 19 40)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="26" cy="28" rx="4.2" ry="1.8" transform="rotate(-132 26 28)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="36" cy="71" rx="4" ry="1.7" transform="rotate(-68 36 71)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="28" cy="60" rx="4" ry="1.7" transform="rotate(-92 28 60)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="25" cy="47" rx="4" ry="1.7" transform="rotate(-118 25 47)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="28" cy="35" rx="3.8" ry="1.6" transform="rotate(-142 28 35)"
-                                            fill="url(#wreathGold)" />
-
-                                        <!-- Tangkai & Daun Kanan (Simetris) -->
-                                        <path d="M55 81 C77 75, 86 51, 69 23" stroke="url(#wreathGold)"
-                                            stroke-width="1.35" stroke-linecap="round" />
-                                        <ellipse cx="66" cy="77" rx="4.6" ry="2" transform="rotate(28 66 77)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="76" cy="67" rx="4.8" ry="2" transform="rotate(52 76 67)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="82" cy="54" rx="4.8" ry="2" transform="rotate(78 82 54)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="81" cy="40" rx="4.6" ry="2" transform="rotate(108 81 40)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="74" cy="28" rx="4.2" ry="1.8" transform="rotate(132 74 28)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="64" cy="71" rx="4" ry="1.7" transform="rotate(68 64 71)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="72" cy="60" rx="4" ry="1.7" transform="rotate(92 72 60)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="75" cy="47" rx="4" ry="1.7" transform="rotate(118 75 47)"
-                                            fill="url(#wreathGold)" />
-                                        <ellipse cx="72" cy="35" rx="3.8" ry="1.6" transform="rotate(142 72 35)"
-                                            fill="url(#wreathGold)" />
-                                    </svg>
-
-                                    <!-- Monogram Inisial SW -->
-                                    <span class="seal-initials">SW</span>
-                                </div>
-                            </div>
-                        </div>
-                    </button>
 
                     <!-- Isi Teks Undangan -->
                     <div class="relative z-10 text-center">
@@ -263,6 +227,109 @@
                             Ketuk Segel Lilin untuk Membuka
                         </button>
                     </div>
+                </div>
+
+                <!-- LAPISAN 4: TUTUP SEGITIGA AMPLOP 3D (FLAP) + SEGEL LILIN SW -->
+                <div id="envelope-flap" class="envelope-flap">
+                    <!-- Sisi Luar Tutup Amplop -->
+                    <div class="flap-face flap-outer">
+                        <svg class="w-full h-full" viewBox="0 0 345 124" preserveAspectRatio="none" fill="none"
+                            aria-hidden="true">
+                            <defs>
+                                <linearGradient id="flapGradOuter" x1="172.5" y1="0" x2="172.5" y2="124"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FDFBF6" />
+                                    <stop offset="100%" stop-color="#F2ECE0" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M26 0.5 H319 Q344.5 0.5 344.5 26 L172.5 120 L0.5 26 Q0.5 0.5 26 0.5 Z"
+                                fill="url(#flapGradOuter)" stroke="#B4975A" stroke-opacity="0.48" stroke-width="1" />
+                        </svg>
+                    </div>
+
+                    <!-- Sisi Dalam Tutup Amplop (Terlihat Saat Melipat Terbuka) -->
+                    <div class="flap-face flap-inner" aria-hidden="true">
+                        <svg class="w-full h-full" viewBox="0 0 345 124" preserveAspectRatio="none" fill="none">
+                            <defs>
+                                <linearGradient id="flapGradInner" x1="172.5" y1="0" x2="172.5" y2="124"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#E7DEC9" />
+                                    <stop offset="100%" stop-color="#F4EFE3" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M26 0.5 H319 Q344.5 0.5 344.5 26 L172.5 120 L0.5 26 Q0.5 0.5 26 0.5 Z"
+                                fill="url(#flapGradInner)" stroke="#B4975A" stroke-opacity="0.55" stroke-width="1" />
+                        </svg>
+                    </div>
+
+                    <!-- Gelombang Cahaya Emas Saat Segel Dibuka -->
+                    <span class="seal-burst-ring" aria-hidden="true"></span>
+
+                    <!-- Tombol Segel Lilin 3D Emas & Laurel Wreath SW -->
+                    <button id="open-invitation-btn" type="button" aria-label="Ketuk Segel Lilin untuk Membuka"
+                        class="wax-seal-btn group">
+                        <div class="wax-seal-outer">
+                            <div class="wax-seal-rim">
+                                <div class="wax-seal-inner">
+                                    <svg class="seal-wreath" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="wreathGold" x1="15" y1="15" x2="85" y2="85"
+                                                gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#F7E49C" />
+                                                <stop offset="50%" stop-color="#D4AF37" />
+                                                <stop offset="100%" stop-color="#A68228" />
+                                            </linearGradient>
+                                        </defs>
+                                        <path
+                                            d="M50 13 L51.6 16.4 L55 18 L51.6 19.6 L50 23 L48.4 19.6 L45 18 L48.4 16.4 Z"
+                                            fill="url(#wreathGold)" />
+                                        <circle cx="50" cy="82" r="2.2" fill="url(#wreathGold)" />
+                                        <path d="M45 81 C23 75, 14 51, 31 23" stroke="url(#wreathGold)"
+                                            stroke-width="1.35" stroke-linecap="round" />
+                                        <ellipse cx="34" cy="77" rx="4.6" ry="2" transform="rotate(-28 34 77)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="24" cy="67" rx="4.8" ry="2" transform="rotate(-52 24 67)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="18" cy="54" rx="4.8" ry="2" transform="rotate(-78 18 54)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="19" cy="40" rx="4.6" ry="2" transform="rotate(-108 19 40)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="26" cy="28" rx="4.2" ry="1.8" transform="rotate(-132 26 28)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="36" cy="71" rx="4" ry="1.7" transform="rotate(-68 36 71)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="28" cy="60" rx="4" ry="1.7" transform="rotate(-92 28 60)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="25" cy="47" rx="4" ry="1.7" transform="rotate(-118 25 47)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="28" cy="35" rx="3.8" ry="1.6" transform="rotate(-142 28 35)"
+                                            fill="url(#wreathGold)" />
+                                        <path d="M55 81 C77 75, 86 51, 69 23" stroke="url(#wreathGold)"
+                                            stroke-width="1.35" stroke-linecap="round" />
+                                        <ellipse cx="66" cy="77" rx="4.6" ry="2" transform="rotate(28 66 77)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="76" cy="67" rx="4.8" ry="2" transform="rotate(52 76 67)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="82" cy="54" rx="4.8" ry="2" transform="rotate(78 82 54)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="81" cy="40" rx="4.6" ry="2" transform="rotate(108 81 40)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="74" cy="28" rx="4.2" ry="1.8" transform="rotate(132 74 28)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="64" cy="71" rx="4" ry="1.7" transform="rotate(68 64 71)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="72" cy="60" rx="4" ry="1.7" transform="rotate(92 72 60)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="75" cy="47" rx="4" ry="1.7" transform="rotate(118 75 47)"
+                                            fill="url(#wreathGold)" />
+                                        <ellipse cx="72" cy="35" rx="3.8" ry="1.6" transform="rotate(142 72 35)"
+                                            fill="url(#wreathGold)" />
+                                    </svg>
+                                    <span class="seal-initials">SW</span>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
                 </div>
             </div>
 
